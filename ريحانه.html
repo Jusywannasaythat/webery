@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم ريحانة الشامي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+         :root {
+            --red: #c0392b;
+            --dark-red: #922b21;
+            --gold: #d4a017;
+            --light-gold: #f0c040;
+            --cream: #fdf6e3;
+            --dark: #1a0a00;
+            --text: #2c1a0e;
+            --green: #1e6b3a;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: var(--cream);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+        /* ===== NAVBAR ===== */
+        
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            z-index: 1000;
+            background: rgba(26, 10, 0, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 14px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--gold);
+        }
+        
+        .nav-logo {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            color: var(--gold);
+            text-shadow: 0 0 20px rgba(212, 160, 23, 0.4);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 1rem;
+            font-weight: 500;
+            transition: color 0.3s;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+        
+        .nav-phone {
+            color: var(--light-gold);
+            font-weight: 700;
+            font-size: 1.05rem;
+            direction: ltr;
+        }
+        /* ===== HERO ===== */
+        
+        .hero {
+            min-height: 100vh;
+            background: radial-gradient(ellipse at 20% 50%, rgba(192, 57, 43, 0.3) 0%, transparent 60%), radial-gradient(ellipse at 80% 20%, rgba(212, 160, 23, 0.2) 0%, transparent 50%), linear-gradient(160deg, #1a0a00 0%, #2c1208 40%, #1a0500 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(circle at 15% 85%, rgba(192, 57, 43, 0.15) 0%, transparent 40%), url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d4a017' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        /* Floating particles */
+        
+        .particles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--gold);
+            opacity: 0;
+            animation: float-up 6s infinite;
+        }
+        
+        .particle:nth-child(1) {
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .particle:nth-child(2) {
+            left: 25%;
+            animation-delay: 1s;
+        }
+        
+        .particle:nth-child(3) {
+            left: 40%;
+            animation-delay: 2s;
+        }
+        
+        .particle:nth-child(4) {
+            left: 60%;
+            animation-delay: 0.5s;
+        }
+        
+        .particle:nth-child(5) {
+            left: 75%;
+            animation-delay: 1.5s;
+        }
+        
+        .particle:nth-child(6) {
+            left: 90%;
+            animation-delay: 3s;
+        }
+        
+        @keyframes float-up {
+            0% {
+                bottom: -10px;
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            20% {
+                opacity: 0.7;
+            }
+            100% {
+                bottom: 100%;
+                opacity: 0;
+                transform: scale(1.5) translateX(20px);
+            }
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 20px;
+        }
+        
+        .hero-badge {
+            display: inline-block;
+            background: rgba(212, 160, 23, 0.15);
+            border: 1px solid rgba(212, 160, 23, 0.4);
+            color: var(--light-gold);
+            padding: 6px 20px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            margin-bottom: 24px;
+            animation: fadeInDown 0.8s ease;
+        }
+        
+        .hero-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(3.5rem, 10vw, 7rem);
+            color: #fff;
+            line-height: 1.1;
+            animation: fadeInUp 1s ease 0.2s both;
+            text-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+        }
+        
+        .hero-title span {
+            color: var(--gold);
+            display: block;
+            text-shadow: 0 0 40px rgba(212, 160, 23, 0.5);
+        }
+        
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: rgba(255, 255, 255, 0.7);
+            margin-top: 16px;
+            animation: fadeInUp 1s ease 0.4s both;
+        }
+        
+        .hero-cta {
+            margin-top: 40px;
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            animation: fadeInUp 1s ease 0.6s both;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            color: #fff;
+            padding: 14px 36px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 8px 30px rgba(192, 57, 43, 0.4);
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(192, 57, 43, 0.6);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--gold);
+            padding: 14px 36px;
+            border: 2px solid var(--gold);
+            border-radius: 50px;
+            font-size: 1.05rem;
+            font-family: 'Tajawal', sans-serif;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background: var(--gold);
+            color: var(--dark);
+            transform: translateY(-3px);
+        }
+        
+        .hero-scroll {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.8rem;
+            animation: bounce 2s infinite;
+        }
+        
+        .hero-scroll::after {
+            content: '↓';
+            font-size: 1.2rem;
+            color: var(--gold);
+        }
+        
+        @keyframes bounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(8px);
+            }
+        }
+        /* ===== FEATURES ===== */
+        
+        .features {
+            background: var(--dark);
+            padding: 60px 40px;
+            display: flex;
+            justify-content: center;
+            gap: 60px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid rgba(212, 160, 23, 0.2);
+        }
+        
+        .feature-item {
+            text-align: center;
+            color: #fff;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s;
+        }
+        
+        .feature-item.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+            display: block;
+        }
+        
+        .feature-title {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 4px;
+        }
+        
+        .feature-desc {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.9rem;
+        }
+        /* ===== SECTION HEADERS ===== */
+        
+        .section-header {
+            text-align: center;
+            padding: 70px 20px 40px;
+        }
+        
+        .section-tag {
+            display: inline-block;
+            color: var(--red);
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+            border-bottom: 2px solid var(--red);
+            padding-bottom: 4px;
+        }
+        
+        .section-title {
+            font-family: 'Amiri', serif;
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: var(--dark);
+            line-height: 1.2;
+        }
+        
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, var(--red), var(--gold));
+            margin: 16px auto 0;
+            border-radius: 3px;
+        }
+        /* ===== MENU SECTION ===== */
+        
+        .menu-section {
+            background: var(--cream);
+            padding: 0 20px 80px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .menu-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+        
+        .tab-btn {
+            padding: 10px 24px;
+            border: 2px solid #ddd;
+            background: transparent;
+            border-radius: 40px;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: var(--text);
+        }
+        
+        .tab-btn.active,
+        .tab-btn:hover {
+            background: var(--red);
+            border-color: var(--red);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(192, 57, 43, 0.3);
+        }
+        
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        
+        .menu-panel {
+            display: none;
+        }
+        
+        .menu-panel.active {
+            display: block;
+        }
+        
+        .menu-card {
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            transition: all 0.3s;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            opacity: 0;
+            transform: translateY(15px);
+        }
+        
+        .menu-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .menu-card:hover {
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transform: translateY(-4px);
+            border-color: var(--gold);
+        }
+        
+        .menu-card-info {
+            flex: 1;
+        }
+        
+        .menu-card-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 6px;
+        }
+        
+        .menu-card-cal {
+            font-size: 0.8rem;
+            color: #999;
+            margin-bottom: 10px;
+        }
+        
+        .menu-card-cal span {
+            color: var(--green);
+            font-weight: 600;
+        }
+        
+        .menu-card-prices {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            color: #fff;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        .price-tag.gold {
+            background: linear-gradient(135deg, var(--gold), #b8860b);
+        }
+        
+        .price-tag.single {
+            font-size: 1rem;
+            padding: 6px 16px;
+        }
+        
+        .menu-card-icon {
+            font-size: 2.4rem;
+            opacity: 0.85;
+            flex-shrink: 0;
+        }
+        /* full-width card */
+        
+        .menu-card.full-card {
+            grid-column: 1 / -1;
+            background: linear-gradient(135deg, #1a0500, #2c1208);
+            color: #fff;
+            border: 1px solid rgba(212, 160, 23, 0.3);
+        }
+        
+        .menu-card.full-card .menu-card-name {
+            color: var(--gold);
+            font-size: 1.2rem;
+        }
+        
+        .menu-card.full-card .menu-card-cal {
+            color: rgba(255, 255, 255, 0.5);
+        }
+        /* ===== SIZES TABLE ===== */
+        
+        .sizes-note {
+            text-align: center;
+            background: rgba(192, 57, 43, 0.08);
+            border: 1px dashed var(--red);
+            border-radius: 12px;
+            padding: 14px 20px;
+            margin-bottom: 24px;
+            color: var(--red);
+            font-weight: 600;
+            font-size: 0.95rem;
+            grid-column: 1 / -1;
+        }
+        /* ===== CALORIES INFO ===== */
+        
+        .calories-section {
+            background: linear-gradient(135deg, var(--dark), #2c1208);
+            padding: 50px 40px;
+            text-align: center;
+        }
+        
+        .calories-grid {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            margin-top: 30px;
+        }
+        
+        .cal-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 160, 23, 0.2);
+            border-radius: 16px;
+            padding: 28px 36px;
+            color: #fff;
+            min-width: 180px;
+        }
+        
+        .cal-card .who {
+            color: var(--gold);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+        
+        .cal-card .amount {
+            font-family: 'Amiri', serif;
+            font-size: 2.4rem;
+            color: #fff;
+            line-height: 1;
+        }
+        
+        .cal-card .unit {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.85rem;
+            margin-top: 4px;
+        }
+        /* ===== CONTACT ===== */
+        
+        .contact-section {
+            background: var(--cream);
+            padding: 70px 20px;
+        }
+        
+        .contact-container {
+            max-width: 800px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+        }
+        
+        .contact-info h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.8rem;
+            color: var(--dark);
+            margin-bottom: 20px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        
+        .contact-item-icon {
+            width: 44px;
+            height: 44px;
+            background: var(--red);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+        
+        .contact-item-text {
+            color: var(--text);
+        }
+        
+        .contact-item-text strong {
+            display: block;
+            color: var(--dark);
+            font-size: 0.85rem;
+            margin-bottom: 2px;
+        }
+        
+        .call-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: linear-gradient(135deg, var(--green), #155228);
+            color: #fff;
+            padding: 14px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            font-family: 'Tajawal', sans-serif;
+            box-shadow: 0 6px 24px rgba(30, 107, 58, 0.35);
+            transition: all 0.3s;
+            margin-top: 20px;
+            direction: ltr;
+        }
+        
+        .call-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 34px rgba(30, 107, 58, 0.5);
+        }
+        
+        .order-box {
+            background: linear-gradient(135deg, var(--red), var(--dark-red));
+            border-radius: 24px;
+            padding: 40px 30px;
+            text-align: center;
+            color: #fff;
+            box-shadow: 0 20px 60px rgba(192, 57, 43, 0.3);
+        }
+        
+        .order-box h3 {
+            font-family: 'Amiri', serif;
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+        
+        .order-box p {
+            opacity: 0.85;
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+        
+        .whatsapp-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: #25D366;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 700;
+            font-family: 'Tajawal', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .whatsapp-btn:hover {
+            background: #128C7E;
+            transform: scale(1.05);
+        }
+        /* ===== FOOTER ===== */
+        
+        footer {
+            background: var(--dark);
+            color: rgba(255, 255, 255, 0.5);
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 0.9rem;
+            border-top: 2px solid rgba(212, 160, 23, 0.2);
+        }
+        
+        footer span {
+            color: var(--gold);
+        }
+        /* ===== ANIMATIONS ===== */
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        /* ===== RESPONSIVE ===== */
+        
+        @media (max-width: 768px) {
+            nav {
+                padding: 12px 20px;
+            }
+            .nav-links {
+                display: none;
+            }
+            .features {
+                gap: 30px;
+                padding: 40px 20px;
+            }
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            .menu-card {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="nav-logo">🌿 ريحانة الشامي</div>
+        <ul class="nav-links">
+            <li><a href="#hero">الرئيسية</a></li>
+            <li><a href="#menu">المنيو</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+        <div class="nav-phone">📞 0537402130</div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="hero">
+        <div class="particles">
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+            <div class="particle"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">🌿 نكهة الشام الأصيلة</div>
+            <h1 class="hero-title">
+                مطعم
+                <span>ريحانة الشامي</span>
+            </h1>
+            <p class="hero-subtitle">أشهى الشاورما والمقبلات الشامية في مكان واحد</p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn-primary">🍽️ اطلع على المنيو</a>
+                <a href="tel:0537402130" class="btn-secondary">📞 اطلب الآن</a>
+            </div>
+        </div>
+        <div class="hero-scroll">مرر للأسفل</div>
+    </section>
+
+    <!-- FEATURES -->
+    <div class="features">
+        <div class="feature-item">
+            <span class="feature-icon">🕐</span>
+            <div class="feature-title">توصيل سريع</div>
+            <div class="feature-desc">خدمة توصيل لباب البيت</div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🌿</span>
+            <div class="feature-title">مكونات طازجة</div>
+            <div class="feature-desc">أفضل المكونات الطازجة يومياً</div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">👨‍🍳</span>
+            <div class="feature-title">وصفات أصيلة</div>
+            <div class="feature-desc">نكهة شامية على أصولها</div>
+        </div>
+        <div class="feature-item">
+            <span class="feature-icon">🎁</span>
+            <div class="feature-title">طلبات خاصة</div>
+            <div class="feature-desc">نجهّز طلبات المناسبات</div>
+        </div>
+    </div>
+
+    <!-- MENU SECTION -->
+    <section id="menu">
+        <div class="section-header">
+            <div class="section-tag">قائمة الطعام</div>
+            <h2 class="section-title">اكتشف طعمنا</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="menu-section">
+
+            <!-- Tabs -->
+            <div class="menu-tabs">
+                <button class="tab-btn active" onclick="switchTab('shawarma', this)">🥙 الشاورما</button>
+                <button class="tab-btn" onclick="switchTab('sides', this)">🍔 المقبليات</button>
+                <button class="tab-btn" onclick="switchTab('fatayer', this)">🥐 الفطاير</button>
+                <button class="tab-btn" onclick="switchTab('pizza', this)">🍕 البيتزا</button>
+                <button class="tab-btn" onclick="switchTab('maqablat', this)">🥗 المقبلات</button>
+            </div>
+
+            <!-- SHAWARMA -->
+            <div class="menu-panel active" id="tab-shawarma">
+                <div class="sizes-note">الأسعار من اليسار: صغير — وسط — كبير &nbsp;|&nbsp; السعرات الحرارية أسفل المنتج</div>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">توسته</div>
+                            <div class="menu-card-cal">السعرات: <span>700 - 1150</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">20</span>
+                                <span class="price-tag">25</span>
+                                <span class="price-tag gold">30</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥪</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">باشكا</div>
+                            <div class="menu-card-cal">السعرات: <span>870</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">18</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🫓</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">عربي</div>
+                            <div class="menu-card-cal">السعرات: <span>680 - 1180</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">13</span>
+                                <span class="price-tag">18</span>
+                                <span class="price-tag gold">23</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🌯</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">صامولي</div>
+                            <div class="menu-card-cal">السعرات: <span>470</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">11</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥖</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">صاروخ</div>
+                            <div class="menu-card-cal">السعرات: <span>430</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">10</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🌮</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">شاميه</div>
+                            <div class="menu-card-cal">السعرات: <span>340</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">5</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🫔</div>
+                    </div>
+                    <div class="menu-card full-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">⚠️ تنبيه الحساسية</div>
+                            <div class="menu-card-cal">مسببات الحساسية في الشاورما: البيض • الخردل • الحليب • الحبوب</div>
+                        </div>
+                        <div class="menu-card-icon">ℹ️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SIDES (مقبليات) -->
+            <div class="menu-panel" id="tab-sides">
+                <div class="sizes-note">الأسعار من اليسار: صغير — وسط — كبير</div>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">برجر</div>
+                            <div class="menu-card-cal">السعرات: <span>570</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">10</span>
+                                <span class="price-tag gold">16</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍔</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">زنجر</div>
+                            <div class="menu-card-cal">السعرات: <span>520</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">13</span>
+                                <span class="price-tag gold">19</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍗</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">سترس دجاج</div>
+                            <div class="menu-card-cal">السعرات: <span>520</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">13</span>
+                                <span class="price-tag gold">19</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍖</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">تشيكن فرايز</div>
+                            <div class="menu-card-cal">السعرات: <span>800</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">15</span>
+                                <span class="price-tag gold">25</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍟</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FATAYER -->
+            <div class="menu-panel" id="tab-fatayer">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">صحن فطاير</div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">30</span>
+                                <span class="price-tag">45</span>
+                                <span class="price-tag gold">65</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥐</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">ريحانة الشامي</div>
+                            <div class="menu-card-cal">السعرات: <span>140</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">8</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🌿</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">ابو فهد</div>
+                            <div class="menu-card-cal">السعرات: <span>128</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">7</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥙</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">لحم - دجاج - شاورما</div>
+                            <div class="menu-card-cal">السعرات: <span>135</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">7</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🫔</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">مشكل اجبان</div>
+                            <div class="menu-card-cal">السعرات: <span>170</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">6</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🧀</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">جبن سايل - لبنة</div>
+                            <div class="menu-card-cal">السعرات: <span>140</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">5</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🫙</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">سبانخ - زعتر - بطاطس</div>
+                            <div class="menu-card-cal">السعرات: <span>115</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single">5</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥬</div>
+                    </div>
+                    <div class="menu-card full-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">⚠️ تنبيه الحساسية</div>
+                            <div class="menu-card-cal">مسببات الحساسية في الفطاير: البيض • الحليب • الحبوب • بذور السمسم</div>
+                        </div>
+                        <div class="menu-card-icon">ℹ️</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PIZZA -->
+            <div class="menu-panel" id="tab-pizza">
+                <div class="sizes-note">الأسعار من اليسار: صغير — وسط — كبير</div>
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا ريحانة الشامي</div>
+                            <div class="menu-card-cal">السعرات: <span>800 - 1300</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">20</span>
+                                <span class="price-tag">26</span>
+                                <span class="price-tag gold">35</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍕</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا رانش الدجاج</div>
+                            <div class="menu-card-cal">السعرات: <span>700 - 1100</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">18</span>
+                                <span class="price-tag">26</span>
+                                <span class="price-tag gold">32</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍕</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا (دجاج - لحم)</div>
+                            <div class="menu-card-cal">السعرات: <span>700 - 1150</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">17</span>
+                                <span class="price-tag">25</span>
+                                <span class="price-tag gold">31</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍕</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا بيروني</div>
+                            <div class="menu-card-cal">السعرات: <span>680 - 1080</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">17</span>
+                                <span class="price-tag">25</span>
+                                <span class="price-tag gold">32</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍕</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا خضار</div>
+                            <div class="menu-card-cal">السعرات: <span>610 - 1010</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">15</span>
+                                <span class="price-tag">21</span>
+                                <span class="price-tag gold">27</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥗</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">بيتزا مرقريتا</div>
+                            <div class="menu-card-cal">السعرات: <span>600 - 100</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">17</span>
+                                <span class="price-tag">25</span>
+                                <span class="price-tag gold">32</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🍕</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">عش بليل</div>
+                            <div class="menu-card-cal">السعرات: <span>600 - 100</span></div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag">16</span>
+                                <span class="price-tag">21</span>
+                                <span class="price-tag gold">29</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🫙</div>
+                    </div>
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">الاضافات</div>
+                            <div class="menu-card-cal">يمكن إضافة توبينغ إضافي بتكلفة إضافية</div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single gold">3 ريال</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">➕</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- MAQABLAT -->
+            <div class="menu-panel" id="tab-maqablat">
+                <div class="menu-grid">
+                    <div class="menu-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">ورق عنب - ملفوف - كبه - سبرنق رول</div>
+                            <div class="menu-card-cal">تشكيلة مقبلات شامية شهية</div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single gold">يبدأ من 15 ريال</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🥗</div>
+                    </div>
+                    <div class="menu-card full-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">🎉 يوجد تجهيز طلبات خاصة</div>
+                            <div class="menu-card-cal">نجهّز طلبات المناسبات والحفلات — تواصل معنا للتفاصيل</div>
+                        </div>
+                        <div class="menu-card-icon">📞</div>
+                    </div>
+                    <div class="menu-card full-card">
+                        <div class="menu-card-info">
+                            <div class="menu-card-name">🥤 المشروبات الغازية</div>
+                            <div class="menu-card-cal">متوفرة بجميع أنواعها</div>
+                            <div class="menu-card-prices">
+                                <span class="price-tag single gold">2.5 ريال</span>
+                            </div>
+                        </div>
+                        <div class="menu-card-icon">🧃</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CALORIES INFO -->
+    <div class="calories-section">
+        <div class="section-tag" style="color:var(--gold); border-color:var(--gold);">احتياجات يومية</div>
+        <h2 class="section-title" style="color:#fff; margin-top:10px;">احتياج الإنسان من السعرات الحرارية</h2>
+        <div class="calories-grid">
+            <div class="cal-card">
+                <div class="who">👶 الطفل</div>
+                <div class="amount">1800</div>
+                <div class="unit">سعرة / يوم</div>
+            </div>
+            <div class="cal-card">
+                <div class="who">👨 الرجل</div>
+                <div class="amount">2000</div>
+                <div class="unit">سعرة / يوم</div>
+            </div>
+            <div class="cal-card">
+                <div class="who">👩 المرأة</div>
+                <div class="amount">2500</div>
+                <div class="unit">سعرة / يوم</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section class="contact-section" id="contact">
+        <div class="section-header">
+            <div class="section-tag">تواصل معنا</div>
+            <h2 class="section-title">نحن هنا لخدمتك</h2>
+            <div class="section-divider"></div>
+        </div>
+
+        <div class="contact-container">
+            <div class="contact-info">
+                <h3>مطعم ريحانة الشامي</h3>
+                <div class="contact-item">
+                    <div class="contact-item-icon">📞</div>
+                    <div class="contact-item-text">
+                        <strong>رقم الهاتف</strong> 0537402130
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">🕐</div>
+                    <div class="contact-item-text">
+                        <strong>أوقات العمل</strong> يومياً — خدمة توصيل متاحة
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-item-icon">🎁</div>
+                    <div class="contact-item-text">
+                        <strong>طلبات خاصة</strong> متاح تجهيز طلبات المناسبات
+                    </div>
+                </div>
+                <a href="tel:0537402130" class="call-btn">📞 053 740 2130</a>
+            </div>
+
+            <div class="order-box">
+                <h3>اطلب الآن 🛵</h3>
+                <p>تواصل معنا عبر واتساب وسنوصل طلبك في أسرع وقت</p>
+                <a class="whatsapp-btn" href="https://wa.me/966537402130" target="_blank">
+        💬 واتساب
+      </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© 2025 <span>مطعم ريحانة الشامي</span> — جميع الحقوق محفوظة</p>
+        <p style="margin-top:8px; font-size:0.8rem;">🌿 نكهة الشام الأصيلة في كل لقمة</p>
+    </footer>
+
+    <script>
+        // Tab switching
+        function switchTab(id, btn) {
+            document.querySelectorAll('.menu-panel').forEach(p => p.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById('tab-' + id).classList.add('active');
+            btn.classList.add('active');
+            // Re-animate cards
+            observeCards();
+        }
+
+        // Intersection Observer for card animations
+        function observeCards() {
+            const cards = document.querySelectorAll('.menu-card, .feature-item');
+            const obs = new IntersectionObserver((entries) => {
+                entries.forEach((e, i) => {
+                    if (e.isIntersecting) {
+                        setTimeout(() => e.target.classList.add('visible'), i * 60);
+                    }
+                });
+            }, {
+                threshold: 0.1
+            });
+            cards.forEach(c => obs.observe(c));
+        }
+
+        observeCards();
+
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.boxShadow = window.scrollY > 50 ? '0 4px 30px rgba(0,0,0,0.4)' : 'none';
+        });
+    </script>
+</body>
+
+</html>
